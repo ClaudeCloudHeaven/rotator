@@ -1,0 +1,41 @@
+{
+  "name": "rotator",
+  "displayName": "Rotator",
+  "description": "A rotating component showcase extension",
+  "version": "0.0.1",
+  "publisher": "local",
+  "type": "module",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:rotator.show"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rotator.show",
+        "title": "Rotator: Show",
+        "category": "Rotator"
+      }
+    ]
+  },
+  "scripts": {
+    "dev": "npm run build -- --watch",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --platform=node --target=node20 --format=cjs",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.95.0",
+    "esbuild": "^0.23.0",
+    "typescript": "5.9.3",
+    "vsce": "^3.2.0"
+  }
+}
